@@ -277,6 +277,14 @@
             bgVideo: "assets/videos/terminalHorizonPreview.mp4",
             link: "https://store.steampowered.com/app/4358600/Terminal_Horizon/",
             linkLabel: "Wishlist on Steam",
+            cardImage: "assets/images/Terminal/out/TerminalPromo.webp",
+            gallery: [
+                "assets/images/Terminal/out/Terminal01.webp",
+                "assets/images/Terminal/out/Terminal02.webp",
+                "assets/images/Terminal/out/Terminal03.webp",
+                "assets/images/Terminal/out/Terminal04.webp",
+                "assets/images/Terminal/out/Terminal05.webp",
+            ]
         },
         {
             month: "October",
@@ -287,7 +295,7 @@
                 {text: "Award Winning", type: "award"},
                 {text: "In Progress", type: "progress"}
             ],
-            teamSize: 6,
+            teamSize: 7,
             description:
                 "Project Afterlight is a sci-fi narrative driven metroidvania. " +
                 "Made by the same team as Cyberfunk /4/4, we took everything we learnt during that project and the feedback we received to work on an even more ambitious project. " +
@@ -296,12 +304,13 @@
             bgVideo: "assets/videos/projectAfterlightPreview.mp4",
             link: "",
             linkLabel: "Not Yet Available",
-            cardImage: "assets/images/Afterlight/AfterlightPromo.png",
+            cardImage: "assets/images/Afterlight/out/AfterlightPromo.webp",
             gallery: [
-                "assets/images/Afterlight/Afterlight02.png",
-                "assets/images/Afterlight/Afterlight03.png",
-                "assets/images/Afterlight/Afterlight04.png",
-                "assets/images/Afterlight/Afterlight05.png",
+                "assets/images/Afterlight/out/Afterlight01.webp",
+                "assets/images/Afterlight/out/Afterlight02.webp",
+                "assets/images/Afterlight/out/Afterlight03.webp",
+                "assets/images/Afterlight/out/Afterlight04.webp",
+                "assets/images/Afterlight/out/Afterlight05.webp",
             ],
         },
         {
@@ -319,16 +328,24 @@
             bgVideo: "assets/videos/cyberfunkPreview.mp4",
             link: "https://e2ik.itch.io/cyberfunk-44",
             linkLabel: "Play on Itch.io",
+            cardImage: "assets/images/Cyberfunk/out/CyberfunkPromo.webp",
+            gallery: [
+                "assets/images/Cyberfunk/out/Cyberfunk01.webp",
+                "assets/images/Cyberfunk/out/Cyberfunk02.webp",
+                "assets/images/Cyberfunk/out/Cyberfunk03.webp",
+                "assets/images/Cyberfunk/out/Cyberfunk04.webp",
+                "assets/images/Cyberfunk/out/Cyberfunk05.webp",
+            ],
         }
     ];
 
     const additionalProjects = [
         {
-            month: "October",
+            month: "November",
             year: "2026",
-            title: "Ecosystem Simulator",
+            title: "Wild Frame",
             role: ["Lead Programmer"],
-            labels: [{text: "In Progress", type: "progress"}],
+            labels: [{text: "Award Nominated", type: "nominated"}],
             teamSize: 2,
             description:
                 "Ecosystem Simulator is an Unreal Engine 5 project aiming to create emergent ecosystem environments. " +
@@ -336,13 +353,27 @@
                 "By combining GOAP ai with procedurally generated biomes and full networking functionality, We aim to create the technical basis that can be used in any number of future project. ",
             link: "",
             linkLabel: "Not Yet Available",
+            cardImage: "assets/images/Wildframe/Wildframe.webp",
+        },
+        {
+            month: "November",
+            year: "2026",
+            title: "Ball Buster",
+            role: ["Lead Programmer", "Lead Designer"],
+            teamSize: 6,
+            description:
+                "Ball buster is a pinball inspired physics puzzle game. " +
+                "Made in 30 hours as apart of the UTS Games Week Game Jam.",
+            link: "",
+            linkLabel: "Play on Itch.io",
+            cardImage: "assets/images/Ballbuster/out/BallbusterPromo.webp",
         },
         {
             month: "October",
             year: "2026",
             title: "Toki Seme",
             role: ["Level Designer", "Programmer"],
-            labels: [{text: "In Progress", type: "progress"}],
+            labels: [{text: "Award Nominated", type: "nominated"}],
             teamSize: 3,
             description:
                 "Toki Seme is an academically backed Language game that aims to assist young monolingual adults in learning a second language. " +
@@ -350,6 +381,7 @@
                 "For this game we are using the constructed language Toki Pona, which was designed for its minimal nature given its distinctly foreign nature to all players regardless of language background it is the perfect language to help teach the core underlying skills. ",
             link: "",
             linkLabel: "Not Yet Available",
+            cardImage: "assets/images/Tokiseme/Tokiseme.webp",
         },
         {
             month: "June",
@@ -361,9 +393,10 @@
                 "Trapped & Lost is a 3D interactive experience built in Unity. " +
                 "The experience has multiple endings and story paths based on the choices that the player picks. " +
                 "Through this project I combined my knowledge on film making, games interacting coding and audio design to create a blend of my two passions.",
-            bgVideo: "assets/videos/trapped&LostPreview.mp4",
+            bgVideo: "assets/videos/TrappedLostPreview.mp4",
             link: "https://youtu.be/0MAnulp7AvU?si=5KqZraUGvnl-yop1",
             linkLabel: "Watch on YouTube",
+            cardImage: "assets/images/Trapped/TrappedPromo.webp",
         },
         {
             month: "March",
@@ -397,7 +430,7 @@
 
     const externalIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
 
-    const CARD_TEXT_LIMIT = 220;
+    const CARD_TEXT_LIMIT = 450;
     const projectsById = {};
 
     function shorten(text, limit) {

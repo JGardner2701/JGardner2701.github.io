@@ -408,6 +408,12 @@ body.modal-open { overflow: hidden; }
     border: 1px solid rgba(180, 120, 0, 0.35);
 }
 
+.card-label.nominated {
+    color: #3a424d;
+    background: linear-gradient(135deg, #f3f5f8, #b7bfca);
+    border: 1px solid rgba(80, 92, 108, 0.35);
+}
+
 .card-label.info {
     color: #fff;
     background: var(--accent);
