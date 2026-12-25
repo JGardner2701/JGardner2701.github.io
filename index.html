@@ -132,7 +132,6 @@
     </ul>
 </nav>
 
-
 <section id="home" class="hero-section">
     <video class="hero-bg-video" autoplay muted loop playsinline>
         <source src="assets/videos/portfolioOverview.mp4" type="video/mp4">
@@ -147,7 +146,6 @@
         </div>
     </section>
 </section>
-
 
 <section id="about" style="scroll-margin-top: 60px;">
     <div class="page-header">
@@ -183,7 +181,7 @@
             <span class="skill-tag">Scriptable Objects</span>
             <span class="skill-tag">Blueprints</span>
             <span class="skill-tag">FMOD</span>
-            <span class="skill-tag">Behvaior Graph</span>
+            <span class="skill-tag">Behavior Graph</span>
             <span class="skill-tag">Cinemachine</span>
             <span class="skill-tag">Shader Graph</span>
             <span class="skill-tag">Rigidbodies</span>
@@ -212,7 +210,7 @@
                 <a href="https://agency-games.itch.io/" target="_blank" rel="noopener">Agency Games</a>
             </li>
             <li>
-                <span class="contact-label">GitGub</span>
+                <span class="contact-label">GitHub</span>
                 <a href="https://github.com/JGardner2701/" target="_blank" rel="noopener">GitHub</a>
             </li>
             <li>
@@ -223,7 +221,6 @@
 </section>
 
 <hr class="section-divider" />
-
 
 <div id="projects" style="scroll-margin-top: 60px;">
 
@@ -255,6 +252,14 @@
     </footer>
 </div>
 
+<div class="modal" id="project-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" type="button" aria-label="Close" data-close>&times;</button>
+        <div class="modal-content"></div>
+    </div>
+</div>
+
 <script>
     const featuredProjects = [
         {
@@ -274,30 +279,14 @@
             linkLabel: "Wishlist on Steam",
         },
         {
-            month: "May",
-            year: "2026",
-            title: "Cyberfunk /4/4",
-            role: ["Game Designer", "VFX Programmer", "Audio Engineer"],
-            labels: [{text: "Award Winning", type: "award"}],
-            teamSize: 6,
-            description:
-                "Cyberfunk /4/4 is an award winning rhythm action roguelike, where the player needs to escape a laboratory by unlocking new abilities, solving puzzles, and most important of all parrying enemy attacks to the rhythm. " +
-                "This game won the Industry Ready Award at the UTS TechFest 2026. "+
-                "During this project, I worked with FMOD to effectively integrate rhythm mechanics and audio. " +
-                "Additionally, I also worked on the Visual effects for the game, mostly working with Lighting, Shaders and Particle systems.",
-            bgVideo: "assets/videos/cyberfunkPreview.mp4",
-            link: "https://e2ik.itch.io/cyberfunk-44",
-            linkLabel: "Play on Itch.io",
-        }
-    ];
-
-    const additionalProjects = [
-        {
             month: "October",
             year: "2026",
             title: "Project Afterlight",
             role: ["Narrative Director", "Programmer", "Audio Engineer"],
-            labels: [{text: "In Progress", type: "progress"}],
+            labels: [
+                {text: "Award Winning", type: "award"},
+                {text: "In Progress", type: "progress"}
+            ],
             teamSize: 6,
             description:
                 "Project Afterlight is a sci-fi narrative driven metroidvania. " +
@@ -307,7 +296,33 @@
             bgVideo: "assets/videos/projectAfterlightPreview.mp4",
             link: "",
             linkLabel: "Not Yet Available",
+            cardImage: "assets/images/Afterlight/AfterlightPromo.png",
+            gallery: [
+                "assets/images/Afterlight/Afterlight02.png",
+                "assets/images/Afterlight/Afterlight03.png",
+                "assets/images/Afterlight/Afterlight04.png",
+                "assets/images/Afterlight/Afterlight05.png",
+            ],
         },
+        {
+            month: "May",
+            year: "2026",
+            title: "Cyberfunk /4/4",
+            role: ["Game Designer", "VFX Programmer", "Audio Engineer"],
+            labels: [{text: "Award Winning", type: "award"}],
+            teamSize: 6,
+            description:
+                "Cyberfunk /4/4 is an award winning rhythm action roguelike, where the player needs to escape a laboratory by unlocking new abilities, solving puzzles, and most important of all parrying enemy attacks to the rhythm. " +
+                "This game won the Industry Ready Award at the UTS TechFest 2026. " +
+                "During this project, I worked with FMOD to effectively integrate rhythm mechanics and audio. " +
+                "Additionally, I also worked on the Visual effects for the game, mostly working with Lighting, Shaders and Particle systems.",
+            bgVideo: "assets/videos/cyberfunkPreview.mp4",
+            link: "https://e2ik.itch.io/cyberfunk-44",
+            linkLabel: "Play on Itch.io",
+        }
+    ];
+
+    const additionalProjects = [
         {
             month: "October",
             year: "2026",
@@ -380,43 +395,128 @@
         },
     ];
 
-
     const externalIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
 
-    function buildProject(p, i) {
+    const CARD_TEXT_LIMIT = 220;
+    const projectsById = {};
+
+    function shorten(text, limit) {
+        text = text.trim();
+        if (text.length <= limit) return { text, cut: false };
+        const cut = text.slice(0, limit).replace(/\s+\S*$/, '').replace(/[\s.,;:!-]+$/, '');
+        return { text: cut + '…', cut: true };
+    }
+
+    function metaHtml(p) {
         const roles = (Array.isArray(p.role) ? p.role : [p.role])
             .map(r => `<span class="card-role">${r}</span>`).join('');
-
-        const team = p.teamSize
-            ? `<p class="card-team"><strong>Team Size:</strong> ${p.teamSize} ${p.teamSize === 1 ? 'person' : 'people'}</p>` : '';
-
-        const linkBtn = p.link
-            ? `<a class="card-link" href="${p.link}" target="_blank" rel="noopener">${externalIcon} ${p.linkLabel}</a>` : '';
-
         const labels = (p.labels || []).map(l => {
             const label = typeof l === 'string' ? { text: l } : l;
             return `<span class="card-label ${label.type || 'award'}">${label.text}</span>`;
         }).join('');
+        return roles + labels;
+    }
+
+    function teamHtml(p) {
+        return p.teamSize
+            ? `<p class="card-team"><strong>Team Size:</strong> ${p.teamSize} ${p.teamSize === 1 ? 'person' : 'people'}</p>` : '';
+    }
+
+    function linkHtml(p) {
+        return p.link
+            ? `<a class="card-link" href="${p.link}" target="_blank" rel="noopener">${externalIcon} ${p.linkLabel}</a>` : '';
+    }
+
+    function buildProject(p, id) {
+        projectsById[id] = p;
+        const { text, cut } = shorten(p.description, CARD_TEXT_LIMIT);
+        const expandable = cut || (p.gallery && p.gallery.length > 0);
 
         const bg = p.bgVideo
             ? `<video class="project-bg" autoplay muted loop playsinline preload="metadata">
-               <source src="${p.bgVideo}" type="video/mp4" />
-           </video>`
-            : `<div class="project-bg project-bg-blank"
-               ${p.bgImage ? `style="background-image:url('${p.bgImage}')"` : ''}></div>`;
+                   <source src="${p.bgVideo}" type="video/mp4" />
+               </video>`
+            : `<div class="project-bg project-bg-blank"></div>`;
+
+        const image = p.cardImage
+            ? `<img class="card-image" src="${p.cardImage}" alt="${p.title} promo image" loading="lazy" decoding="async" />` : '';
+
+        const more = expandable
+            ? `<button type="button" class="card-more">View details →</button>` : '';
 
         return `
         ${bg}
         <div class="project-tint"></div>
-        <div class="project-panel">
+        <div class="project-panel" ${expandable ? `data-expandable data-id="${id}"` : ''}>
+            ${image}
             <div class="project-date">${p.month} ${p.year}</div>
-            <div class="card-meta">${roles}${labels}</div>
+            <div class="card-meta">${metaHtml(p)}</div>
             <h2>${p.title}</h2>
-            ${team}
-            <p>${p.description}</p>
-            ${linkBtn}
+            ${teamHtml(p)}
+            <p>${text}</p>
+            <div class="card-actions">${linkHtml(p)}${more}</div>
         </div>`;
     }
+
+    function buildModalContent(p) {
+        const gallery = (p.gallery || []).map((src, n) =>
+            `<img src="${src}" alt="${p.title} gameplay screenshot ${n + 1}" loading="lazy" decoding="async" />`
+        ).join('');
+
+        return `
+        <div class="modal-main">
+            ${p.cardImage ? `<img class="modal-hero" src="${p.cardImage}" alt="${p.title} promo image" />` : ''}
+            <div class="modal-body">
+                <div class="project-date">${p.month} ${p.year}</div>
+                <div class="card-meta">${metaHtml(p)}</div>
+                <h2 id="modal-title">${p.title}</h2>
+                ${teamHtml(p)}
+                <p>${p.description}</p>
+                ${linkHtml(p)}
+            </div>
+        </div>
+        ${gallery ? `<aside class="modal-side" aria-label="Gameplay images">${gallery}</aside>` : ''}`;
+    }
+
+    const modal = document.getElementById('project-modal');
+    const modalContent = modal.querySelector('.modal-content');
+    let lastFocus = null;
+    let closeTimer = null;
+
+    function openModal(p) {
+        clearTimeout(closeTimer);
+        lastFocus = document.activeElement;
+        const hasGallery = !!(p.gallery && p.gallery.length);
+        modal.classList.toggle('wide', hasGallery);
+        modalContent.classList.toggle('has-gallery', hasGallery);
+        modalContent.innerHTML = buildModalContent(p);
+        modalContent.scrollTop = 0;
+        modal.hidden = false;
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+        document.body.classList.add('modal-open');
+        modal.querySelector('.modal-close').focus();
+    }
+
+    function closeModal() {
+        modal.classList.remove('is-open');
+        document.body.classList.remove('modal-open');
+        closeTimer = setTimeout(() => {
+            modal.hidden = true;
+            modalContent.innerHTML = '';
+        }, 200);
+        if (lastFocus) lastFocus.focus();
+    }
+
+    document.addEventListener('click', e => {
+        if (e.target.closest('[data-close]')) return closeModal();
+        if (e.target.closest('a')) return;
+        const panel = e.target.closest('.project-panel[data-expandable]');
+        if (panel) openModal(projectsById[panel.dataset.id]);
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
 
     const videoObserver = new IntersectionObserver(entries => {
         entries.forEach(e => {
@@ -437,15 +537,16 @@
         projects.forEach((p, i) => {
             const el = document.createElement('article');
             el.className = `project ${i % 2 === 0 ? 'align-left' : 'align-right'}`;
-            el.innerHTML = buildProject(p, i);
+            el.innerHTML = buildProject(p, `${containerId}-${i}`);
             container.appendChild(el);
+
             const v = el.querySelector('video');
             if (v) videoObserver.observe(v);
         });
     }
 
     renderTimeline(featuredProjects, 'timeline-f');
-    renderTimeline(additionalProjects,  'timeline-a');
+    renderTimeline(additionalProjects, 'timeline-a');
 </script>
 
 <script src="nav.js"></script>
