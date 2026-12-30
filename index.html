@@ -15,6 +15,7 @@
             display: flex;
             align-items: center;
             overflow: hidden;
+            background: #1d1512;
         }
         .hero-bg-video {
             position: absolute;
@@ -133,9 +134,9 @@
 </nav>
 
 <section id="home" class="hero-section">
-    <video class="hero-bg-video" autoplay muted loop playsinline>
-        <source src="assets/videos/portfolioOverview.mp4" type="video/mp4">
-    </video>
+    <video class="hero-bg-video" muted loop playsinline preload="auto"
+           data-src="assets/videos/PortfolioPreview-720.mp4"
+           data-fallback="assets/videos/PortfolioPreview.mp4"></video>
     <div class="hero-bg-overlay"></div>
     <section class="hero">
         <h1>Hi, I'm James Gardner<br/>Games Developer</h1>
@@ -155,7 +156,7 @@
     <div class="about-wrap">
         <h2>Who am I?</h2>
         <div class="about-intro">
-            <img class="about-portrait" src="assets/images/portrait.jpg" alt="Portrait of James Gardner" />
+            <img class="about-portrait" src="assets/images/portrait.jpg" alt="Portrait of James Gardner" width="250" height="300" loading="lazy" decoding="async" />
             <div class="about-intro-text">
                 <p>
                     I'm James, a game developer based in Australia. I have been studying and making games for the past 3 years, I’ve worked on teams ranging from two-person projects to an indie studio of over 60 people.
@@ -190,7 +191,7 @@
 
         <h2>Background</h2>
         <p class="about-intro-text">
-            I am currently studying a Bachelor of Games Development at the University of Technology Sydney.
+            I have completed a <b>Bachelor of Games Development</b> at the <b>University of Technology Sydney</b>.
             I have a background in acting and filmmaking, and I wish to use my experience in these fields to create cinematic game experiences.
             I am eager to learn new skills and tackle challenging problems in the process.
         </p>
@@ -271,10 +272,10 @@
             teamSize: 60,
             description:
                 "Terminal Horizon is a cyberpunk turn-based tactics roguelike and is my first experience working in an indie studio environment. " +
-                "The Playmakers Development Team is a mid size indie studio where members are split into smaller teams based on discipline. " +
+                "The <b>Playmakers Development Team</b> is a mid size indie studio where members are split into smaller teams based on discipline. " +
                 "I work as a programmer focusing mainly on the games combat systems. " +
                 "Since the game has not yet released I cannot share too much information in regards to the game itself. ",
-            bgVideo: "assets/videos/terminalHorizonPreview.mp4",
+            bgVideo: "assets/videos/TerminalPreview.mp4",
             link: "https://store.steampowered.com/app/4358600/Terminal_Horizon/",
             linkLabel: "Wishlist on Steam",
             cardImage: "assets/images/Terminal/out/TerminalPromo.webp",
@@ -299,11 +300,13 @@
             description:
                 "Project Afterlight is a sci-fi narrative driven metroidvania. " +
                 "Made by the same team as Cyberfunk /4/4, we took everything we learnt during that project and the feedback we received to work on an even more ambitious project. " +
+                "This game won the <b>Best Player Experience Award</b> at the <b>UTS games week 2026</b>. " +
                 "On this project I have worked extensively on developing modular enemy AI, which can be used to create greater gameplay variety. " +
-                "The AI was developed using a combination of Unity's behavior graph and scriptable objects to achieve a high level of modularity. ",
-            bgVideo: "assets/videos/projectAfterlightPreview.mp4",
-            link: "",
-            linkLabel: "Not Yet Available",
+                "The AI was developed using a combination of Unity's behavior graph and scriptable objects to achieve a high level of modularity. " +
+                "Do to the positive reception we received for the game, we are now back in development for a full sized game to be released on Steam. ",
+            bgVideo: "assets/videos/AfterlightPreview.mp4",
+            link: "https://e2ik.itch.io/project-afterlight",
+            linkLabel: "Play on Itch.io",
             cardImage: "assets/images/Afterlight/out/AfterlightPromo.webp",
             gallery: [
                 "assets/images/Afterlight/out/Afterlight01.webp",
@@ -322,7 +325,7 @@
             teamSize: 6,
             description:
                 "Cyberfunk /4/4 is an award winning rhythm action roguelike, where the player needs to escape a laboratory by unlocking new abilities, solving puzzles, and most important of all parrying enemy attacks to the rhythm. " +
-                "This game won the Industry Ready Award at the UTS TechFest 2026. " +
+                "This game won the <b>Industry Ready Award</b> at the <b>UTS TechFest 2026</b>. " +
                 "During this project, I worked with FMOD to effectively integrate rhythm mechanics and audio. " +
                 "Additionally, I also worked on the Visual effects for the game, mostly working with Lighting, Shaders and Particle systems.",
             bgVideo: "assets/videos/cyberfunkPreview.mp4",
@@ -348,11 +351,14 @@
             labels: [{text: "Award Nominated", type: "nominated"}],
             teamSize: 2,
             description:
-                "Ecosystem Simulator is an Unreal Engine 5 project aiming to create emergent ecosystem environments. " +
+                "Wild Frame is a Multiplayer Wildlife photography game created in Unreal engine 5. " +
+                "This game was nominated for the <b>Technical Excellence Award</b> at the <b>UTS games week 2026</b>. " +
+                "the game aims to create a natural feeling wildlife simulation for which players can take photos in. " +
                 "To do this I am using GOAP ai to create animals with distinct and emergent behaviors. " +
-                "By combining GOAP ai with procedurally generated biomes and full networking functionality, We aim to create the technical basis that can be used in any number of future project. ",
-            link: "",
-            linkLabel: "Not Yet Available",
+                "By combining GOAP ai with procedurally generated biomes and full networking functionality, this game was a great starting point for my journey into Unreal engine 5",
+            bgVideo: "assets/videos/WildframePreview.mp4",
+            link: "https://agency-games.itch.io/wild-frame",
+            linkLabel: "Play on Itch.io",
             cardImage: "assets/images/Wildframe/Wildframe.webp",
         },
         {
@@ -364,7 +370,8 @@
             description:
                 "Ball buster is a pinball inspired physics puzzle game. " +
                 "Made in 30 hours as apart of the UTS Games Week Game Jam.",
-            link: "",
+            bgVideo: "assets/videos/BusterPreview.mp4",
+            link: "https://agency-games.itch.io/ball-buster",
             linkLabel: "Play on Itch.io",
             cardImage: "assets/images/Ballbuster/out/BallbusterPromo.webp",
         },
@@ -379,8 +386,9 @@
                 "Toki Seme is an academically backed Language game that aims to assist young monolingual adults in learning a second language. " +
                 "By learning the core skills that language learning requires in a game based in environment we hope that it will greatly aid in the motivation of learners and retention of future learning. " +
                 "For this game we are using the constructed language Toki Pona, which was designed for its minimal nature given its distinctly foreign nature to all players regardless of language background it is the perfect language to help teach the core underlying skills. ",
-            link: "",
-            linkLabel: "Not Yet Available",
+            bgVideo: "assets/videos/TokisemePreview.mp4",
+            link: "https://agency-games.itch.io/toki-seme",
+            linkLabel: "Play on Itch.io",
             cardImage: "assets/images/Tokiseme/Tokiseme.webp",
         },
         {
@@ -431,7 +439,28 @@
     const externalIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
 
     const CARD_TEXT_LIMIT = 450;
+
+    const IS_MOBILE = window.matchMedia('(max-width: 700px)').matches;
+    const SAVE_DATA = !!(navigator.connection && navigator.connection.saveData);
+    const NO_VIDEO = SAVE_DATA || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const projectsById = {};
+
+    const lowRes = src => src.replace(/\.mp4$/, '-720.mp4');
+    const videoSrc = src => IS_MOBILE ? lowRes(src) : src;
+
+    function loadVideo(v) {
+        if (v.dataset.loaded) return;
+        v.dataset.loaded = '1';
+        v.addEventListener('error', () => {
+            const fallback = v.dataset.fallback;
+            if (!fallback) return;
+            v.dataset.fallback = '';
+            v.src = fallback;
+            v.play().catch(() => {});
+        });
+        v.src = v.dataset.src;
+    }
 
     function shorten(text, limit) {
         text = text.trim();
@@ -447,7 +476,7 @@
             const label = typeof l === 'string' ? { text: l } : l;
             return `<span class="card-label ${label.type || 'award'}">${label.text}</span>`;
         }).join('');
-        return roles + labels;
+        return labels + roles;
     }
 
     function teamHtml(p) {
@@ -466,9 +495,9 @@
         const expandable = cut || (p.gallery && p.gallery.length > 0);
 
         const bg = p.bgVideo
-            ? `<video class="project-bg" autoplay muted loop playsinline preload="metadata">
-                   <source src="${p.bgVideo}" type="video/mp4" />
-               </video>`
+            ? `<video class="project-bg" muted loop playsinline preload="none"
+                      data-src="${videoSrc(p.bgVideo)}"
+                      data-fallback="${IS_MOBILE ? p.bgVideo : ''}"></video>`
             : `<div class="project-bg project-bg-blank"></div>`;
 
         const image = p.cardImage
@@ -551,12 +580,46 @@
         if (e.key === 'Escape' && !modal.hidden) closeModal();
     });
 
+    const preloaded = new Set();
+    const whenIdle = window.requestIdleCallback || (fn => setTimeout(fn, 250));
+
+    function preloadImages(p) {
+        if (SAVE_DATA || !p) return;
+        [p.cardImage, ...(p.gallery || [])].filter(Boolean).forEach(src => {
+            if (preloaded.has(src)) return;
+            preloaded.add(src);
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = src;
+        });
+    }
+
+    const preloadObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            preloadObserver.unobserve(e.target);
+            const p = projectsById[e.target.dataset.id];
+            whenIdle(() => preloadImages(p));
+        });
+    }, { threshold: 0.5 });
+
+    document.addEventListener('pointerover', e => {
+        const panel = e.target.closest('.project-panel[data-expandable]');
+        if (panel) preloadImages(projectsById[panel.dataset.id]);
+    });
+
     const videoObserver = new IntersectionObserver(entries => {
         entries.forEach(e => {
-            if (e.isIntersecting) e.target.play().catch(() => {});
-            else e.target.pause();
+            const v = e.target;
+            if (e.isIntersecting) {
+                loadVideo(v);
+                v.muted = true;
+                v.play().catch(() => {});
+            } else {
+                v.pause();
+            }
         });
-    }, { threshold: 0.15 });
+    }, { rootMargin: '200px 0px', threshold: 0 });
 
     function renderTimeline(projects, containerId) {
         const container = document.getElementById(containerId);
@@ -574,8 +637,24 @@
             container.appendChild(el);
 
             const v = el.querySelector('video');
-            if (v) videoObserver.observe(v);
+            if (v && !NO_VIDEO) videoObserver.observe(v);
+
+            const panel = el.querySelector('.project-panel[data-expandable]');
+            if (panel) preloadObserver.observe(panel);
         });
+    }
+
+    const heroVideo = document.querySelector('.hero-bg-video');
+    if (heroVideo && !NO_VIDEO) {
+        loadVideo(heroVideo);
+        heroVideo.muted = true;
+        heroVideo.play().catch(() => {});
+        new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) heroVideo.play().catch(() => {});
+                else heroVideo.pause();
+            });
+        }, { threshold: 0 }).observe(heroVideo);
     }
 
     renderTimeline(featuredProjects, 'timeline-f');
